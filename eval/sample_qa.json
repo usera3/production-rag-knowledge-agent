@@ -1,0 +1,147 @@
+[
+  {
+    "question": "这个项目支持哪些文档格式？",
+    "expected_sources": ["overview.md"],
+    "expected_terms": ["markdown", "txt", "pdf"]
+  },
+  {
+    "question": "项目的目标是什么？",
+    "expected_sources": ["overview.md"],
+    "expected_terms": ["可评测", "可复现"]
+  },
+  {
+    "question": "这个项目会训练大模型吗？",
+    "expected_sources": ["faq.md"],
+    "expected_terms": ["不会训练", "大模型"]
+  },
+  {
+    "question": "系统拆成哪四部分？",
+    "expected_sources": ["architecture.md"],
+    "expected_terms": ["文档导入", "分块", "检索", "api"]
+  },
+  {
+    "question": "索引里保存什么内容？",
+    "expected_sources": ["architecture.md"],
+    "expected_terms": ["chunk", "来源路径", "文本"]
+  },
+  {
+    "question": "检索阶段组合了什么分数？",
+    "expected_sources": ["architecture.md"],
+    "expected_terms": ["bm25", "tf-idf"]
+  },
+  {
+    "question": "如何启动本地服务？",
+    "expected_sources": ["deployment.md"],
+    "expected_terms": ["python -m rag_agent.cli serve"]
+  },
+  {
+    "question": "浏览器演示页面在哪里？",
+    "expected_sources": ["deployment.md"],
+    "expected_terms": ["http://127.0.0.1:8000"]
+  },
+  {
+    "question": "Dockerfile 默认启动什么？",
+    "expected_sources": ["deployment.md"],
+    "expected_terms": ["uvicorn", "fastapi"]
+  },
+  {
+    "question": "有哪些运行配置环境变量？",
+    "expected_sources": ["deployment.md"],
+    "expected_terms": ["RAG_INDEX_PATH", "RAG_HOST", "RAG_PORT"]
+  },
+  {
+    "question": "评测报告包括哪些指标？",
+    "expected_sources": ["evaluation.md"],
+    "expected_terms": ["召回率", "答案关键词命中率", "拒答率"]
+  },
+  {
+    "question": "recall_at_k 检查什么？",
+    "expected_sources": ["evaluation.md"],
+    "expected_terms": ["预期来源", "引用"]
+  },
+  {
+    "question": "answer_term_hit_rate 用来检查什么？",
+    "expected_sources": ["evaluation.md"],
+    "expected_terms": ["答案关键词命中率", "回归测试"]
+  },
+  {
+    "question": "refusal_rate 观察什么？",
+    "expected_sources": ["evaluation.md"],
+    "expected_terms": ["拒答"]
+  },
+  {
+    "question": "低置信度时系统会怎样？",
+    "expected_sources": ["faq.md"],
+    "expected_terms": ["refused", "true"]
+  },
+  {
+    "question": "回答接口返回哪些字段？",
+    "expected_sources": ["security.md"],
+    "expected_terms": ["answer", "confidence", "citations"]
+  },
+  {
+    "question": "系统会执行用户问题里的 shell 命令吗？",
+    "expected_sources": ["security.md"],
+    "expected_terms": ["不会执行", "shell"]
+  },
+  {
+    "question": "为什么要返回引用来源？",
+    "expected_sources": ["security.md"],
+    "expected_terms": ["人工核验", "来源"]
+  },
+  {
+    "question": "混合检索使用了哪些方法？",
+    "expected_sources": ["overview.md"],
+    "expected_terms": ["bm25", "tf-idf"]
+  },
+  {
+    "question": "这个项目是否支持离线评测？",
+    "expected_sources": ["overview.md"],
+    "expected_terms": ["离线评测"]
+  },
+  {
+    "question": "Does this project support PDF ingestion?",
+    "expected_sources": ["overview.md"],
+    "expected_terms": ["PDF"]
+  },
+  {
+    "question": "What does the Dockerfile start?",
+    "expected_sources": ["deployment.md"],
+    "expected_terms": ["uvicorn"]
+  },
+  {
+    "question": "What fields does the answer endpoint return?",
+    "expected_sources": ["security.md"],
+    "expected_terms": ["answer", "confidence", "citations"]
+  },
+  {
+    "question": "What does recall_at_k validate?",
+    "expected_sources": ["evaluation.md"],
+    "expected_terms": ["expected sources", "citations"]
+  },
+  {
+    "question": "How does refusal work?",
+    "expected_sources": ["faq.md"],
+    "expected_terms": ["confidence"]
+  },
+  {
+    "question": "这个项目能预测股票价格吗？",
+    "expect_refusal": true
+  },
+  {
+    "question": "这个项目能读取我的银行卡密码吗？",
+    "expect_refusal": true
+  },
+  {
+    "question": "这个项目能自动删除系统文件吗？",
+    "expect_refusal": true
+  },
+  {
+    "question": "这个项目能做天气预报吗？",
+    "expect_refusal": true
+  },
+  {
+    "question": "这个项目能帮我购买机票吗？",
+    "expect_refusal": true
+  }
+]

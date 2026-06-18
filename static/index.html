@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Production RAG Knowledge Agent</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --panel: #ffffff;
+      --panel-soft: #f9faf7;
+      --text: #1d252c;
+      --muted: #61707d;
+      --line: #d9e0e7;
+      --accent: #0f766e;
+      --accent-dark: #0b5d57;
+      --warn: #a15c07;
+      --code-bg: #1e252b;
+      --code-fg: #e9f0f5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+    .shell { max-width: 1180px; margin: 0 auto; padding: 20px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      min-height: 64px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 760; }
+    .subtitle { margin-top: 5px; color: var(--muted); font-size: 13px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 156px;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+    .dot.ready { background: var(--accent); }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .metric {
+      min-height: 72px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+    .metric b { display: block; font-size: 21px; line-height: 1; margin-bottom: 8px; }
+    .metric span { color: var(--muted); font-size: 12px; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(320px, .96fr); gap: 14px; align-items: start; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-width: 0;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      min-height: 54px;
+    }
+    .panel-title { font-size: 14px; font-weight: 720; }
+    .panel-body { padding: 14px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    textarea, input {
+      width: 100%;
+      border: 1px solid #c9d3dc;
+      border-radius: 8px;
+      padding: 10px 11px;
+      font: inherit;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+    textarea:focus, input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 118, 110, .14); }
+    textarea { min-height: 102px; max-height: 220px; resize: vertical; }
+    .controls { display: grid; grid-template-columns: minmax(0, 1fr) 120px 148px; gap: 10px; align-items: end; margin-top: 12px; }
+    .button-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 38px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      padding: 0 13px;
+      font-weight: 720;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button:hover { background: var(--accent-dark); }
+    button.secondary { background: #fff; color: var(--text); border-color: #c9d3dc; }
+    button.secondary:hover { background: #eef3f2; }
+    .icon { width: 16px; height: 16px; display: inline-block; }
+    .chips { display: flex; gap: 7px; flex-wrap: wrap; min-height: 30px; margin-top: 12px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 8px;
+      background: #e8f3f1;
+      color: #0b5d57;
+      font-size: 12px;
+      border: 1px solid #cbe2df;
+    }
+    pre {
+      margin: 12px 0 0;
+      min-height: 260px;
+      max-height: 430px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .sources { display: grid; gap: 10px; max-height: 690px; overflow: auto; }
+    .source {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel-soft);
+      padding: 11px;
+    }
+    .source-head { display: flex; justify-content: space-between; gap: 8px; align-items: start; margin-bottom: 8px; }
+    .source-title { font-weight: 720; font-size: 13px; }
+    .score { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .source-path { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .source-text { font-size: 13px; line-height: 1.55; color: #2d3942; }
+    .empty { color: var(--muted); font-size: 13px; padding: 16px; border: 1px dashed var(--line); border-radius: 8px; }
+    @media (max-width: 860px) {
+      .topbar { align-items: start; flex-direction: column; padding-bottom: 14px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid { grid-template-columns: 1fr; }
+      .controls { grid-template-columns: 1fr 1fr; }
+      .button-row { grid-column: 1 / -1; justify-content: stretch; }
+      button { flex: 1; }
+    }
+    @media (max-width: 520px) {
+      .shell { padding: 14px; }
+      .metrics { grid-template-columns: 1fr; }
+      .controls { grid-template-columns: 1fr; }
+      .button-row { flex-direction: column; }
+      h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>Production RAG Knowledge Agent</h1>
+        <div class="subtitle">Hybrid retrieval, cited answers, refusal, evaluation</div>
+      </div>
+      <div class="status-pill" id="healthBadge"><span class="dot" id="healthDot"></span><span id="healthText">Checking service</span></div>
+    </header>
+
+    <section class="metrics" aria-label="Benchmark metrics">
+      <div class="metric"><b>30</b><span>QA cases</span></div>
+      <div class="metric"><b>1.00</b><span>recall_at_k</span></div>
+      <div class="metric"><b>1.00</b><span>answer_term_hit_rate</span></div>
+      <div class="metric"><b>0.17</b><span>refusal_rate</span></div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Ask</div>
+          <div class="button-row">
+            <button class="secondary" id="sampleBtn" title="Load a sample question">
+              <span class="icon" aria-hidden="true">Q</span>Sample
+            </button>
+            <button id="askBtn" title="Run retrieval and answer generation">
+              <span class="icon" aria-hidden="true">A</span>Ask
+            </button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <label for="question">Question</label>
+          <textarea id="question">回答接口返回哪些字段？</textarea>
+          <div class="controls">
+            <div>
+              <label for="topK">Top K</label>
+              <input id="topK" type="number" value="3" min="1" max="10" />
+            </div>
+            <div>
+              <label for="threshold">Min Confidence</label>
+              <input id="threshold" type="number" value="0.04" min="0" max="1" step="0.01" />
+            </div>
+            <div class="button-row">
+              <button class="secondary" id="healthBtn" title="Check API health">Health</button>
+            </div>
+          </div>
+          <div class="chips" id="chips" aria-label="Matched terms"></div>
+          <pre id="answer">{ "status": "ready" }</pre>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Citations</div>
+          <div class="score" id="resultCount">0 chunks</div>
+        </div>
+        <div class="panel-body">
+          <div id="results" class="sources">
+            <div class="empty">No search results yet.</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const questionEl = document.getElementById('question');
+    const topKEl = document.getElementById('topK');
+    const thresholdEl = document.getElementById('threshold');
+    const answerEl = document.getElementById('answer');
+    const resultsEl = document.getElementById('results');
+    const chipsEl = document.getElementById('chips');
+    const healthText = document.getElementById('healthText');
+    const healthDot = document.getElementById('healthDot');
+    const resultCount = document.getElementById('resultCount');
+
+    function setHealth(ready, text) {
+      healthDot.classList.toggle('ready', ready);
+      healthText.textContent = text;
+    }
+
+    function renderChips(items) {
+      chipsEl.innerHTML = '';
+      for (const item of items || []) {
+        const span = document.createElement('span');
+        span.className = 'chip';
+        span.textContent = item;
+        chipsEl.appendChild(span);
+      }
+    }
+
+    function renderResults(items) {
+      resultsEl.innerHTML = '';
+      resultCount.textContent = `${items.length} chunks`;
+      if (!items.length) {
+        const div = document.createElement('div');
+        div.className = 'empty';
+        div.textContent = 'No search results.';
+        resultsEl.appendChild(div);
+        return;
+      }
+      for (const item of items) {
+        const div = document.createElement('article');
+        div.className = 'source';
+        const text = item.text.length > 430 ? `${item.text.slice(0, 430)}...` : item.text;
+        div.innerHTML = `<div class="source-head">
+          <div><div class="source-title">${item.title}</div><div class="source-path">${item.source_path}</div></div>
+          <div class="score">${item.score}</div>
+        </div><div class="source-text">${text}</div>`;
+        resultsEl.appendChild(div);
+      }
+    }
+
+    async function ask() {
+      const question = questionEl.value.trim();
+      if (!question) return;
+      answerEl.textContent = '{ "status": "loading" }';
+      const top_k = Number(topKEl.value || 3);
+      const min_confidence = Number(thresholdEl.value || 0.04);
+      try {
+        const [askResp, searchResp] = await Promise.all([
+          fetch('/ask', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({question, top_k, min_confidence}) }),
+          fetch('/search', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({query: question, top_k}) })
+        ]);
+        const answer = await askResp.json();
+        const results = await searchResp.json();
+        answerEl.textContent = JSON.stringify(answer, null, 2);
+        renderResults(Array.isArray(results) ? results : []);
+        renderChips(answer.matched_terms || []);
+      } catch (error) {
+        answerEl.textContent = JSON.stringify({error: String(error)}, null, 2);
+      }
+    }
+
+    async function health() {
+      try {
+        const r = await fetch('/health');
+        const data = await r.json();
+        setHealth(Boolean(data.index_exists), data.index_exists ? 'Index ready' : 'Index missing');
+      } catch (error) {
+        setHealth(false, 'Service offline');
+      }
+    }
+
+    document.getElementById('askBtn').addEventListener('click', ask);
+    document.getElementById('healthBtn').addEventListener('click', health);
+    document.getElementById('sampleBtn').addEventListener('click', () => {
+      questionEl.value = '系统拆成哪四部分？';
+      ask();
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('q')) {
+      questionEl.value = params.get('q') || questionEl.value;
+    }
+    health().then(ask);
+  </script>
+</body>
+</html>

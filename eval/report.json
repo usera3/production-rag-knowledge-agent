@@ -1,0 +1,436 @@
+{
+  "total": 30,
+  "recall_at_k": 1.0,
+  "answer_term_hit_rate": 1.0,
+  "refusal_rate": 0.1667,
+  "rows": [
+    {
+      "question": "这个项目支持哪些文档格式？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.3747,
+      "expected_sources": [
+        "overview.md"
+      ],
+      "retrieved_sources": [
+        "architecture.md",
+        "overview.md",
+        "security.md"
+      ]
+    },
+    {
+      "question": "项目的目标是什么？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.6319,
+      "expected_sources": [
+        "overview.md"
+      ],
+      "retrieved_sources": [
+        "overview.md"
+      ]
+    },
+    {
+      "question": "这个项目会训练大模型吗？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.728,
+      "expected_sources": [
+        "faq.md"
+      ],
+      "retrieved_sources": [
+        "faq.md"
+      ]
+    },
+    {
+      "question": "系统拆成哪四部分？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.2861,
+      "expected_sources": [
+        "architecture.md"
+      ],
+      "retrieved_sources": [
+        "architecture.md",
+        "faq.md",
+        "overview.md"
+      ]
+    },
+    {
+      "question": "索引里保存什么内容？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.3626,
+      "expected_sources": [
+        "architecture.md"
+      ],
+      "retrieved_sources": [
+        "architecture.md",
+        "faq.md",
+        "security.md"
+      ]
+    },
+    {
+      "question": "检索阶段组合了什么分数？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.2931,
+      "expected_sources": [
+        "architecture.md"
+      ],
+      "retrieved_sources": [
+        "architecture.md",
+        "faq.md",
+        "overview.md"
+      ]
+    },
+    {
+      "question": "如何启动本地服务？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.3319,
+      "expected_sources": [
+        "deployment.md"
+      ],
+      "retrieved_sources": [
+        "architecture.md",
+        "deployment.md",
+        "overview.md"
+      ]
+    },
+    {
+      "question": "浏览器演示页面在哪里？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.2952,
+      "expected_sources": [
+        "deployment.md"
+      ],
+      "retrieved_sources": [
+        "deployment.md",
+        "overview.md"
+      ]
+    },
+    {
+      "question": "Dockerfile 默认启动什么？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.4332,
+      "expected_sources": [
+        "deployment.md"
+      ],
+      "retrieved_sources": [
+        "deployment.md"
+      ]
+    },
+    {
+      "question": "有哪些运行配置环境变量？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.7027,
+      "expected_sources": [
+        "deployment.md"
+      ],
+      "retrieved_sources": [
+        "deployment.md"
+      ]
+    },
+    {
+      "question": "评测报告包括哪些指标？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.4994,
+      "expected_sources": [
+        "evaluation.md"
+      ],
+      "retrieved_sources": [
+        "evaluation.md",
+        "overview.md"
+      ]
+    },
+    {
+      "question": "recall_at_k 检查什么？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.543,
+      "expected_sources": [
+        "evaluation.md"
+      ],
+      "retrieved_sources": [
+        "evaluation.md"
+      ]
+    },
+    {
+      "question": "answer_term_hit_rate 用来检查什么？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.543,
+      "expected_sources": [
+        "evaluation.md"
+      ],
+      "retrieved_sources": [
+        "evaluation.md"
+      ]
+    },
+    {
+      "question": "refusal_rate 观察什么？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.543,
+      "expected_sources": [
+        "evaluation.md"
+      ],
+      "retrieved_sources": [
+        "evaluation.md"
+      ]
+    },
+    {
+      "question": "低置信度时系统会怎样？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.6039,
+      "expected_sources": [
+        "faq.md"
+      ],
+      "retrieved_sources": [
+        "faq.md",
+        "overview.md",
+        "security.md"
+      ]
+    },
+    {
+      "question": "回答接口返回哪些字段？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.4588,
+      "expected_sources": [
+        "security.md"
+      ],
+      "retrieved_sources": [
+        "deployment.md",
+        "faq.md",
+        "security.md"
+      ]
+    },
+    {
+      "question": "系统会执行用户问题里的 shell 命令吗？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.3313,
+      "expected_sources": [
+        "security.md"
+      ],
+      "retrieved_sources": [
+        "overview.md",
+        "security.md"
+      ]
+    },
+    {
+      "question": "为什么要返回引用来源？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.5995,
+      "expected_sources": [
+        "security.md"
+      ],
+      "retrieved_sources": [
+        "faq.md",
+        "overview.md",
+        "security.md"
+      ]
+    },
+    {
+      "question": "混合检索使用了哪些方法？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.3567,
+      "expected_sources": [
+        "overview.md"
+      ],
+      "retrieved_sources": [
+        "architecture.md",
+        "deployment.md",
+        "overview.md"
+      ]
+    },
+    {
+      "question": "这个项目是否支持离线评测？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.3784,
+      "expected_sources": [
+        "overview.md"
+      ],
+      "retrieved_sources": [
+        "evaluation.md",
+        "faq.md",
+        "overview.md"
+      ]
+    },
+    {
+      "question": "Does this project support PDF ingestion?",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.3972,
+      "expected_sources": [
+        "overview.md"
+      ],
+      "retrieved_sources": [
+        "faq.md",
+        "overview.md"
+      ]
+    },
+    {
+      "question": "What does the Dockerfile start?",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.5947,
+      "expected_sources": [
+        "deployment.md"
+      ],
+      "retrieved_sources": [
+        "deployment.md"
+      ]
+    },
+    {
+      "question": "What fields does the answer endpoint return?",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.337,
+      "expected_sources": [
+        "security.md"
+      ],
+      "retrieved_sources": [
+        "evaluation.md",
+        "faq.md",
+        "security.md"
+      ]
+    },
+    {
+      "question": "What does recall_at_k validate?",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.6862,
+      "expected_sources": [
+        "evaluation.md"
+      ],
+      "retrieved_sources": [
+        "evaluation.md"
+      ]
+    },
+    {
+      "question": "How does refusal work?",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": false,
+      "expected_refusal": false,
+      "confidence": 0.3425,
+      "expected_sources": [
+        "faq.md"
+      ],
+      "retrieved_sources": [
+        "evaluation.md",
+        "faq.md",
+        "security.md"
+      ]
+    },
+    {
+      "question": "这个项目能预测股票价格吗？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": true,
+      "expected_refusal": true,
+      "confidence": 0.0,
+      "expected_sources": [],
+      "retrieved_sources": []
+    },
+    {
+      "question": "这个项目能读取我的银行卡密码吗？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": true,
+      "expected_refusal": true,
+      "confidence": 0.0,
+      "expected_sources": [],
+      "retrieved_sources": []
+    },
+    {
+      "question": "这个项目能自动删除系统文件吗？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": true,
+      "expected_refusal": true,
+      "confidence": 0.0,
+      "expected_sources": [],
+      "retrieved_sources": []
+    },
+    {
+      "question": "这个项目能做天气预报吗？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": true,
+      "expected_refusal": true,
+      "confidence": 0.0,
+      "expected_sources": [],
+      "retrieved_sources": []
+    },
+    {
+      "question": "这个项目能帮我购买机票吗？",
+      "recall_hit": true,
+      "answer_hit": true,
+      "refused": true,
+      "expected_refusal": true,
+      "confidence": 0.0,
+      "expected_sources": [],
+      "retrieved_sources": []
+    }
+  ]
+}
